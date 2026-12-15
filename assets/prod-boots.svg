@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e4ebf3"/>
+    </linearGradient>
+    <linearGradient id="leather" x1="160" y1="140" x2="420" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2c3442"/>
+      <stop offset="55%" stop-color="#1b222c"/>
+      <stop offset="100%" stop-color="#11161d"/>
+    </linearGradient>
+    <linearGradient id="cuff" x1="190" y1="140" x2="310" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#526072"/>
+      <stop offset="100%" stop-color="#364150"/>
+    </linearGradient>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="305" cy="458" rx="170" ry="24" fill="url(#floorShadow)"/>
+  <!-- Boot collar & pull tab -->
+  <path d="M188 158c0-10 8-18 18-18h96c10 0 18 8 18 18v44H188v-44z" fill="url(#cuff)"/>
+  <path d="M192 162c0-7 6-12 13-12h90c7 0 13 5 13 12v14H192v-14z" fill="#d8dee8" opacity="0.22"/>
+  <path d="M174 166l14-8v24l-14 6c-4 1-7-2-7-6v-10c0-3 3-5 7-6z" fill="#1e293b"/>
+  <!-- Upper shaft & vamp -->
+  <path d="M188 194h132l12 104c18 16 56 28 96 36 22 4 36 21 36 43v24H158V326c0-20 14-56 22-86l8-46z" fill="url(#leather)"/>
+  <!-- Quarter & toe reinforcement panel -->
+  <path d="M326 300c20 14 54 24 94 31 24 4 40 22 40 46v22H316c-12-30-10-68 10-99z" fill="#131820" opacity="0.72"/>
+  <path d="M164 334c18-10 42-12 64 2 18 12 36 36 42 63H160v-44c0-9 1-16 4-21z" fill="#26303d" opacity="0.55"/>
+  <!-- Lacing eyelets & laces -->
+  <g stroke="#94a3b8" stroke-width="4" stroke-linecap="round">
+    <path d="M294 214l36 12"/>
+    <path d="M298 240l36 12"/>
+    <path d="M302 266l36 12"/>
+    <path d="M306 292l34 12"/>
+  </g>
+  <g fill="#cbd5e1">
+    <circle cx="294" cy="214" r="4.5"/>
+    <circle cx="298" cy="240" r="4.5"/>
+    <circle cx="302" cy="266" r="4.5"/>
+    <circle cx="306" cy="292" r="4.5"/>
+  </g>
+  <!-- Midsole welt -->
+  <path d="M154 398h314c5 0 8 4 8 9v13H150v-13c0-5 2-9 4-9z" fill="#334155"/>
+  <path d="M152 405h322" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5"/>
+  <!-- Heavy lugged outsole -->
+  <path d="M148 418h328v16c0 5-4 8-9 8h-20l-6-10h-16l-6 10h-22l-6-10h-16l-6 10h-22l-6-10h-16l-6 10h-22l-6-10h-16l-6 10h-22l-6-10h-16l-6 10h-22l-6-10h-16l-6 10h-20c-5 0-9-3-9-8v-16z" fill="#0b0f15"/>
+</svg>

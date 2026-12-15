@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e4ebf3"/>
+    </linearGradient>
+    <linearGradient id="oliveShell" x1="140" y1="150" x2="320" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#435244"/>
+      <stop offset="100%" stop-color="#273128"/>
+    </linearGradient>
+    <linearGradient id="palm" x1="280" y1="160" x2="470" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#252c36"/>
+      <stop offset="100%" stop-color="#12161c"/>
+    </linearGradient>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="468" rx="170" ry="22" fill="url(#floorShadow)"/>
+  <!-- Left Glove (backhand view) -->
+  <g transform="translate(-14, 0)">
+    <!-- Fingers -->
+    <rect x="148" y="168" width="26" height="94" rx="13" fill="url(#oliveShell)"/>
+    <rect x="178" y="142" width="28" height="114" rx="14" fill="url(#oliveShell)"/>
+    <rect x="210" y="148" width="28" height="110" rx="14" fill="url(#oliveShell)"/>
+    <rect x="242" y="172" width="26" height="96" rx="13" fill="url(#oliveShell)"/>
+    <!-- Thumb -->
+    <path d="M262 276l34-26c8-6 19-4 25 4s4 19-4 25l-44 38-11-41z" fill="#1b222c"/>
+    <!-- Body & Gauntlet -->
+    <path d="M148 240c0-10 8-18 18-18h88c10 0 18 8 18 18v128l8 64c2 10-6 18-16 18H154c-10 0-18-8-16-18l10-64V240z" fill="url(#oliveShell)"/>
+    <!-- Leather knuckle reinforcement -->
+    <rect x="148" y="246" width="124" height="32" rx="8" fill="#171d24"/>
+    <!-- Wrist cinch strap -->
+    <rect x="144" y="346" width="132" height="22" rx="6" fill="#0f141a"/>
+    <rect x="244" y="349" width="24" height="16" rx="3" fill="#64748b"/>
+  </g>
+  <!-- Right Glove (palm view) -->
+  <g transform="translate(14, 10)">
+    <rect x="332" y="172" width="26" height="96" rx="13" fill="url(#palm)"/>
+    <rect x="362" y="148" width="28" height="110" rx="14" fill="url(#palm)"/>
+    <rect x="394" y="142" width="28" height="114" rx="14" fill="url(#palm)"/>
+    <rect x="426" y="168" width="26" height="94" rx="13" fill="url(#palm)"/>
+    <path d="M338 276l-34-26c-8-6-19-4-25 4s-4 19 4 25l44 38 11-41z" fill="#354236"/>
+    <path d="M328 240c0-10 8-18 18-18h88c10 0 18 8 18 18v128l10 64c2 10-6 18-16 18H336c-10 0-18-8-16-18l8-64V240z" fill="url(#palm)"/>
+    <!-- Grip palm stitch lines -->
+    <path d="M342 268c28-10 66-10 96 0" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M340 296c30-8 70-8 100 0" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="324" y="346" width="132" height="22" rx="6" fill="#313d33"/>
+  </g>
+</svg>

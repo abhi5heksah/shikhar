@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e4ebf3"/>
+    </linearGradient>
+    <linearGradient id="wool" x1="180" y1="140" x2="420" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5b7ea6"/>
+      <stop offset="60%" stop-color="#456488"/>
+      <stop offset="100%" stop-color="#314a68"/>
+    </linearGradient>
+    <linearGradient id="scarf" x1="150" y1="340" x2="460" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4c6d92"/>
+      <stop offset="100%" stop-color="#365171"/>
+    </linearGradient>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="466" rx="175" ry="22" fill="url(#floorShadow)"/>
+  <!-- Folded scarf base -->
+  <rect x="148" y="346" width="304" height="104" rx="22" fill="url(#scarf)"/>
+  <rect x="148" y="392" width="304" height="58" rx="18" fill="#2f4765" opacity="0.72"/>
+  <path d="M174 346v104M204 346v104M234 346v104M264 346v104M294 346v104M324 346v104M354 346v104M384 346v104M414 346v104" stroke="#698cb4" stroke-width="2" opacity="0.28"/>
+  <!-- Beanie crown -->
+  <path d="M188 286c0-82 48-138 112-138s112 56 112 138v28H188v-28z" fill="url(#wool)"/>
+  <!-- Ribbed vertical knit lines -->
+  <g stroke="#293f59" stroke-width="2.5" opacity="0.35" stroke-linecap="round">
+    <path d="M212 284c4-56 26-102 60-124"/>
+    <path d="M238 284c4-62 22-112 46-132"/>
+    <path d="M268 284c2-64 14-116 26-135"/>
+    <path d="M300 284V148"/>
+    <path d="M332 284c-2-64-14-116-26-135"/>
+    <path d="M362 284c-4-62-22-112-46-132"/>
+    <path d="M388 284c-4-56-26-102-60-124"/>
+  </g>
+  <!-- Beanie folded cuff -->
+  <rect x="176" y="276" width="248" height="72" rx="18" fill="#3b587b"/>
+  <rect x="176" y="276" width="248" height="16" rx="8" fill="#6387b0" opacity="0.32"/>
+  <g stroke="#273c56" stroke-width="3" opacity="0.38">
+    <path d="M196 282v60M218 282v60M240 282v60M262 282v60M284 282v60M306 282v60M328 282v60M350 282v60M372 282v60M394 282v60"/>
+  </g>
+  <!-- Minimalist woven label -->
+  <rect x="348" y="302" width="44" height="22" rx="4" fill="#0f172a"/>
+  <path d="M360 313h20" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

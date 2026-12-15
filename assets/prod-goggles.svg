@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e4ebf3"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="120" y1="190" x2="480" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="140" y1="205" x2="460" y2="375" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f294a"/>
+      <stop offset="35%" stop-color="#1d4ed8"/>
+      <stop offset="68%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="glare" x1="170" y1="215" x2="310" y2="365" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="434" rx="185" ry="22" fill="url(#floorShadow)"/>
+  <!-- Elastic strap sides -->
+  <path d="M96 254c-18 6-26 20-26 42 0 22 8 36 26 42l32 6v-96l-32 6z" fill="#1e293b"/>
+  <path d="M504 254c18 6 26 20 26 42 0 22-8 36-26 42l-32 6v-96l32 6z" fill="#1e293b"/>
+  <rect x="116" y="246" width="22" height="100" rx="6" fill="#0f172a"/>
+  <rect x="462" y="246" width="22" height="100" rx="6" fill="#0f172a"/>
+  <!-- Goggle chassis -->
+  <path d="M132 238c0-26 21-46 47-46h242c26 0 47 20 47 46v98c0 28-23 50-51 50h-56c-17 0-32-11-40-26-7-13-13-19-21-19s-14 6-21 19c-8 15-23 26-40 26h-56c-28 0-51-22-51-50v-98z" fill="url(#frame)"/>
+  <!-- Top air vents -->
+  <g stroke="#64748b" stroke-width="2" opacity="0.55">
+    <path d="M188 198h36M240 198h42M318 198h42M376 198h36"/>
+  </g>
+  <!-- Cylindrical Iridium Lens -->
+  <path d="M148 242c0-18 14-32 32-32h240c18 0 32 14 32 32v92c0 19-16 35-35 35h-52c-13 0-24-8-31-20-8-14-18-24-34-24s-26 10-34 24c-7 12-18 20-31 20h-52c-19 0-35-16-35-35v-92z" fill="url(#lens)"/>
+  <!-- Specular reflection sweep -->
+  <path d="M196 210h68l-68 159h-16c-18 0-32-14-32-32v-35l48-92z" fill="url(#glare)"/>
+  <path d="M294 210h34l-64 140c-6-9-16-16-28-16l58-124z" fill="#ffffff" opacity="0.16"/>
+  <!-- Inner rim highlight -->
+  <path d="M148 242c0-18 14-32 32-32h240c18 0 32 14 32 32v92c0 19-16 35-35 35h-52c-13 0-24-8-31-20-8-14-18-24-34-24s-26 10-34 24c-7 12-18 20-31 20h-52c-19 0-35-16-35-35v-92z" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="2"/>
+</svg>

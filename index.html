@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIKHAR — Indian Himalayan Winter Store · @abhi5heksah/snoweffect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement">
+    <div class="container announcement-inner">
+      <span>
+        Winter Sale: Free pan-India delivery above ₹2,999 · Use code
+        <span class="announcement-code">WINTER20</span> for 20% off
+      </span>
+      <a
+        href="https://www.npmjs.com/package/@abhi5heksah/snoweffect"
+        target="_blank"
+        rel="noreferrer"
+        class="announcement-meta announcement-link"
+      >Live demo powered by @abhi5heksah/snoweffect</a>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Shikhar home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M4.93 7l14.14 10M19.07 7L4.93 17" />
+          </svg>
+        </span>
+        <span>SHIKHAR</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Product categories">
+        <button class="nav-link is-active" type="button" data-category="all">All Gear</button>
+        <button class="nav-link" type="button" data-category="Outerwear">Outerwear</button>
+        <button class="nav-link" type="button" data-category="Knitwear">Knitwear</button>
+        <button class="nav-link" type="button" data-category="Footwear">Footwear</button>
+        <button class="nav-link" type="button" data-category="Accessories">Accessories</button>
+      </nav>
+
+      <div class="header-actions">
+        <label class="search-box">
+          <span class="sr-only">Search winter gear</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="Search jackets, boots, shawls..." />
+        </label>
+
+        <!-- Snowfall Controls -->
+        <div class="snow-control-wrap">
+          <button id="snowMenuBtn" class="icon-pill-btn is-on" type="button" aria-expanded="false" aria-controls="snowPopover">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
+            </svg>
+            <span id="snowBtnLabel">Snow: On</span>
+          </button>
+
+          <div id="snowPopover" class="snow-popover" role="dialog" aria-label="SnowEffect controls" hidden>
+            <div class="snow-popover-head">
+              <h3 class="snow-popover-title">SnowEffect Controls</h3>
+              <span class="snow-badge-lib">@abhi5heksah/snoweffect</span>
+            </div>
+
+            <div class="snow-field">
+              <div class="snow-field-label">Status</div>
+              <div class="snow-segmented">
+                <button type="button" id="snowOnBtn" class="snow-seg-btn is-active">Active</button>
+                <button type="button" id="snowOffBtn" class="snow-seg-btn">Paused</button>
+              </div>
+            </div>
+
+            <div class="snow-field">
+              <div class="snow-field-label">Target Surface</div>
+              <div class="snow-segmented">
+                <button type="button" class="snow-seg-btn is-active" data-target-mode="page">Full Page</button>
+                <button type="button" class="snow-seg-btn" data-target-mode="hero">Hero Only</button>
+              </div>
+            </div>
+
+            <div class="snow-field">
+              <label class="snow-field-label" for="flakeCountRange">
+                Flake Count <span id="flakeCountVal" class="tabular">140</span>
+              </label>
+              <input id="flakeCountRange" class="snow-range" type="range" min="40" max="260" step="20" value="140" />
+            </div>
+
+            <div class="snow-field">
+              <label class="snow-field-label" for="speedRange">
+                Fall Speed <span id="speedVal" class="tabular">0.6x</span>
+              </label>
+              <input id="speedRange" class="snow-range" type="range" min="0.2" max="2" step="0.1" value="0.6" />
+            </div>
+
+            <div class="snow-field">
+              <label class="snow-field-label" for="windRange">
+                Wind Drift <span id="windVal" class="tabular">0.3</span>
+              </label>
+              <input id="windRange" class="snow-range" type="range" min="0" max="2" step="0.1" value="0.3" />
+            </div>
+
+            <div class="snow-field">
+              <div class="snow-field-label">Flake Color</div>
+              <div class="snow-color-row">
+                <button type="button" class="snow-color-chip is-active" data-snow-color="#ffffff">Snow White</button>
+                <button type="button" class="snow-color-chip" data-snow-color="#cde7ff">Ice Blue</button>
+                <button type="button" class="snow-color-chip" data-snow-color="#dbeafe">Glacier</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cart Drawer Trigger -->
+        <button id="openCartBtn" class="icon-pill-btn cart-btn" type="button" aria-label="Open shopping bag">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span>Bag</span>
+          <span id="cartCount" class="cart-count tabular">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <img
+        src="./assets/hero-alpine.jpg"
+        alt="Snow-dusted Himalayan mountain ridge at twilight"
+        class="hero-media"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <h1 class="hero-title">Built for Himalayan winters.</h1>
+          <p class="hero-subtitle">
+            Insulated down parkas, Kinnaur merino knits, and all-terrain snow boots crafted for Gulmarg slopes, Leh passes, and crisp January mornings.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary">Shop Winter '26</a>
+            <button id="heroOuterwearBtn" type="button" class="btn btn-secondary-dark">Explore Outerwear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="trust-strip" aria-label="Store benefits">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11" />
+              <path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2" />
+              <circle cx="7" cy="18" r="2" />
+              <circle cx="17" cy="18" r="2" />
+            </svg>
+          </div>
+          <div>
+            <strong>Free Pan-India Delivery</strong>
+            <span>On orders above ₹2,999</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+            </svg>
+          </div>
+          <div>
+            <strong>20,000mm Waterproof</strong>
+            <span>Tested in Manali &amp; Leh</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </div>
+          <div>
+            <strong>UPI &amp; Cash on Delivery</strong>
+            <span>Easy 15-day size exchange</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
+            </svg>
+          </div>
+          <div>
+            <strong>Zero-Dependency Snow</strong>
+            <span>Powered by @abhi5heksah/snoweffect</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog -->
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <h2 class="section-heading">Winter Collection</h2>
+            <p class="section-subcopy">
+              Modular cold-weather layers designed for North Indian winters and high-altitude passes alike.
+            </p>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div id="filterPills" class="filter-pills" role="tablist" aria-label="Filter by category">
+            <button class="filter-pill is-active" type="button" data-category="all">All</button>
+            <button class="filter-pill" type="button" data-category="Outerwear">Outerwear</button>
+            <button class="filter-pill" type="button" data-category="Knitwear">Knitwear</button>
+            <button class="filter-pill" type="button" data-category="Footwear">Footwear</button>
+            <button class="filter-pill" type="button" data-category="Accessories">Accessories</button>
+          </div>
+
+          <div class="toolbar-right">
+            <span id="resultCount" class="result-count tabular">6 products</span>
+            <label class="sr-only" for="sortSelect">Sort products</label>
+            <select id="sortSelect" class="sort-select">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="productGrid" class="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Dark Feature Split -->
+    <section class="feature-band">
+      <div class="container feature-grid">
+        <div>
+          <h2 class="feature-title">Three-layer Himalayan protection, tested at -25°C in Ladakh.</h2>
+          <p class="feature-copy">
+            Every Shikhar outer shell pairs high-loft down with a breathable windproof membrane. Use the SnowEffect menu in the top bar to switch between full-storefront snow and hero-only mode via the library's <code>target</code> option.
+          </p>
+          <button id="toggleHeroSnowBtn" type="button" class="btn btn-primary">
+            Scope Snow to Hero Banner Only
+          </button>
+        </div>
+
+        <div class="spec-list">
+          <div class="spec-box">
+            <strong class="tabular">800-Fill</strong>
+            <span>High-loft hydrophobic down insulation</span>
+          </div>
+          <div class="spec-box">
+            <strong class="tabular">20,000 mm</strong>
+            <span>Hydrostatic head waterproof shell membrane</span>
+          </div>
+          <div class="spec-box">
+            <strong class="tabular">100% Merino</strong>
+            <span>Extra-fine 18.5-micron wool crafted with Kinnaur heritage</span>
+          </div>
+          <div class="spec-box">
+            <strong class="tabular">~3.6 KB</strong>
+            <span>Minified browser bundle for @abhi5heksah/snoweffect</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20M4.93 7l14.14 10M19.07 7L4.93 17" />
+              </svg>
+            </span>
+            <span>SHIKHAR</span>
+          </a>
+          <p class="footer-brand-desc">
+            Indian winter apparel &amp; mountain gear crafted for Himalayan weather. Built as an interactive demo storefront for @abhi5heksah/snoweffect.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Shop</h3>
+          <ul class="footer-links">
+            <li><a href="#catalog" data-footer-cat="Outerwear">Outerwear</a></li>
+            <li><a href="#catalog" data-footer-cat="Knitwear">Knitwear</a></li>
+            <li><a href="#catalog" data-footer-cat="Footwear">Footwear</a></li>
+            <li><a href="#catalog" data-footer-cat="Accessories">Accessories</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Package</h3>
+          <ul class="footer-links">
+            <li><a href="https://www.npmjs.com/package/@abhi5heksah/snoweffect" target="_blank" rel="noreferrer">npm Package</a></li>
+            <li><a href="https://github.com/abhi5heksah/snoweffect" target="_blank" rel="noreferrer">GitHub Repo</a></li>
+            <li><a href="https://unpkg.com/@abhi5heksah/snoweffect" target="_blank" rel="noreferrer">unpkg CDN</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Winter Dispatch</h3>
+          <p class="footer-brand-desc" style="margin-top:0">Early access to seasonal drops and cold-weather field notes.</p>
+          <form id="newsletterForm" class="newsletter-form">
+            <label class="sr-only" for="newsletterEmail">Email address</label>
+            <input id="newsletterEmail" class="newsletter-input" type="email" required placeholder="you@example.com" />
+            <button type="submit" class="add-btn">Join</button>
+          </form>
+          <p id="newsletterMsg" class="newsletter-msg" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Shikhar India Demo Store · Prices inclusive of GST · Powered by <a href="https://www.npmjs.com/package/@abhi5heksah/snoweffect" target="_blank" rel="noreferrer">@abhi5heksah/snoweffect</a>.</span>
+        <span>Demo promo code: <strong class="tabular">WINTER20</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div id="overlayBackdrop" class="overlay-backdrop"></div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <aside id="cartDrawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <div class="drawer-header">
+      <h2 id="cartDrawerTitle" class="drawer-title">Your Bag</h2>
+      <button id="closeCartBtn" class="close-icon-btn" type="button" aria-label="Close bag">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="shipping-meter">
+      <p id="shippingText">Add ₹2,999 more for free pan-India delivery</p>
+      <div class="shipping-track">
+        <div id="shippingFill" class="shipping-fill"></div>
+      </div>
+    </div>
+
+    <div id="cartBody" class="drawer-body"></div>
+
+    <div id="cartFooter" class="drawer-footer">
+      <form id="promoForm" class="promo-form">
+        <label class="sr-only" for="promoInput">Promo code</label>
+        <input id="promoInput" class="promo-input" type="text" placeholder="Promo code (WINTER20)" />
+        <button type="submit" class="btn btn-outline" style="height:36px;padding:0 14px;">Apply</button>
+      </form>
+      <p id="promoStatus" class="promo-status" aria-live="polite"></p>
+
+      <div class="summary-rows tabular">
+        <div class="summary-row">
+          <span>Subtotal (incl. GST)</span>
+          <span id="summarySubtotal">₹0</span>
+        </div>
+        <div id="discountRow" class="summary-row" hidden>
+          <span>Discount (WINTER20)</span>
+          <span id="summaryDiscount">-₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Pan-India Delivery</span>
+          <span id="summaryShipping">Free</span>
+        </div>
+        <div class="summary-row is-total">
+          <span>Total</span>
+          <span id="summaryTotal">₹0</span>
+        </div>
+      </div>
+
+      <button id="checkoutBtn" class="btn btn-accent checkout-btn" type="button">Checkout · UPI / COD</button>
+      <div id="checkoutSuccess" class="checkout-success" hidden></div>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div id="quickModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <button id="closeModalBtn" class="close-icon-btn modal-close" type="button" aria-label="Close product preview">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="modal-media">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <div id="modalCat" class="modal-cat"></div>
+        <h2 id="modalTitle" class="modal-title"></h2>
+        <div id="modalPrice" class="modal-price tabular"></div>
+        <p id="modalDesc" class="modal-desc"></p>
+
+        <span class="modal-label">Color: <strong id="modalColorName"></strong></span>
+        <div id="modalSwatches" class="swatch-row"></div>
+
+        <span class="modal-label">Select Size</span>
+        <div id="modalSizes" class="size-pills"></div>
+
+        <div class="modal-actions">
+          <button id="modalAddBtn" type="button" class="btn btn-accent">Add to Bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Load published npm package via unpkg CDN -->
+  <script src="https://unpkg.com/@abhi5heksah/snoweffect"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
